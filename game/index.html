@@ -27,7 +27,7 @@ label{font-size:13px;opacity:.9}input[type=range]{width:100%}
 <p><label>Power (hold <b>Space</b> or mouse, release to throw)</label><div class="meter"><i id="pow"></i></div></p>
 <p><label>Curl / spin <span id="spinVal"></span> — keys A / D</label><input id="spin" type="range" min="-100" max="100" value="35"></p>
 <p><button id="sweep">🧹 Hold to Sweep (S)</button><button class="alt" id="mode">Mode: vs AI</button><button class="alt" id="restart">Restart match</button></p>
-<p class="small"><b>How to play</b><br>1. Move mouse to aim (dotted line).<br>2. Hold Space/mouse to charge power, release to deliver.<br>3. While your stone slides, hold <b>S</b> or the Sweep button: brush trail melts a path — less friction, straighter line, stone travels farther.<br>4. 4 stones each per end, 3 ends. Only the team closest to the button scores — one point per stone closer than the opponent's best. Winner of an end throws first next end; the other team gets the <b>hammer</b> (last stone).<br>Keyboard: ←/→ fine aim · A/D spin · Space throw · S sweep.</p>
+<p class="small"><b>How to play</b><br>1. Move mouse to aim (dotted line).<br>2. Hold Space/mouse to charge power, release to deliver.<br>3. While your stone slides, hold <b>S</b> or the Sweep button: brush trail melts a path — less friction, straighter line, stone travels farther.<br>4. 4 stones each per end, 3 ends. Only the team closest to the button scores — one point per stone closer than the opponent's best. Winner of an end throws first next end; the other team gets the <b>hammer</b> (last stone).<br>Keyboard: ←/→ fine aim · A/D spin · Space throw · S sweep · R restart.</p>
 </section></main>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d');
@@ -156,7 +156,8 @@ addEventListener('keydown',e=>{
  if(e.key==='s'||e.key==='S')sweeping=true;
  if(e.key==='a'||e.key==='A'){$('spin').value=Math.max(-100,+$('spin').value-10);sync()}
  if(e.key==='d'||e.key==='D'){$('spin').value=Math.min(100,+$('spin').value+10);sync()}
- if(e.key==='ArrowLeft')aim-=.006;if(e.key==='ArrowRight')aim+=.006;});
+ if(e.key==='ArrowLeft')aim-=.006;if(e.key==='ArrowRight')aim+=.006;
+ if(e.key==='r'||e.key==='R')newMatch();});
 addEventListener('keyup',e=>{if(e.code==='Space')release();if(e.key==='s'||e.key==='S')sweeping=false});
 const sw=$('sweep');sw.addEventListener('mousedown',()=>sweeping=true);addEventListener('mouseup',()=>sweeping=false);
 $('spin').addEventListener('input',sync);
